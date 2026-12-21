@@ -10,6 +10,8 @@ import android.util.TypedValue
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -26,6 +28,18 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad * 2, pad, pad)
         }
+
+        val group = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
+        listOf(
+            "Ouvrir le 1er résultat (ID vidéo)",
+            "Lecture native (MEDIA_PLAY_FROM_SEARCH)",
+            "Page de recherche"
+        ).forEachIndexed { i, label ->
+            group.addView(RadioButton(this).apply { text = label; id = 100 + i })
+        }
+        group.check(100 + Settings.mode(this))
+        group.setOnCheckedChangeListener { _, id -> Settings.setMode(this, id - 100) }
+        root.addView(group, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
 
         val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val copy = Button(this).apply {
