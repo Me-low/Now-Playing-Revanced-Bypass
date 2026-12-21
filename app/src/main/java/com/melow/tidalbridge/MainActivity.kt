@@ -29,6 +29,10 @@ class MainActivity : Activity() {
             setPadding(pad, pad * 2, pad, pad)
         }
 
+        root.addView(TextView(this).apply {
+            text = "Plateforme émulée : " + getString(R.string.app_name) + "\n(" + packageName + ")"
+        })
+
         val group = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
         listOf(
             "Ouvrir le 1er résultat (ID vidéo)",
