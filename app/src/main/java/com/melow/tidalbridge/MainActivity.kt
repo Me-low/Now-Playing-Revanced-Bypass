@@ -7,10 +7,12 @@ import android.content.Context
 import android.graphics.Typeface
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings as AndroidSettings
 import android.util.TypedValue
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -29,7 +31,23 @@ class MainActivity : Activity() {
         val pad = (16 * resources.displayMetrics.density).toInt()
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad * 2, pad, pad)
+            setPadding(pad, pad, pad, pad)
+            // Android 15+ dessine sous les barres système : on décale le contenu des marges système.
+            setOnApplyWindowInsetsListener { v, insets ->
+                val l: Int; val t: Int; val r: Int; val b: Int
+                if (Build.VERSION.SDK_INT >= 30) {
+                    val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                    l = i.left; t = i.top; r = i.right; b = i.bottom
+                } else {
+                    @Suppress("DEPRECATION")
+                    run {
+                        l = insets.systemWindowInsetLeft; t = insets.systemWindowInsetTop
+                        r = insets.systemWindowInsetRight; b = insets.systemWindowInsetBottom
+                    }
+                }
+                v.setPadding(pad + l, pad + t, pad + r, pad + b)
+                insets
+            }
         }
 
         root.addView(TextView(this).apply {
