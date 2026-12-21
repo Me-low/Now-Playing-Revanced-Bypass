@@ -26,13 +26,21 @@ jobs:
         with:
           gradle-version: 8.10.2
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Build release APKs
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Rename APKs
+        run: |
+          mkdir -p dist
+          for f in tidal spotify deezer applemusic amazonmusic qobuz; do
+            cp "app/build/outputs/apk/$f/release/app-$f-release.apk" "dist/NowPlayingBypass-$f.apk"
+          done
+          ls -la dist
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TidalBridge-apks
-          path: app/build/outputs/apk/**/*.apk
+          name: NowPlayingBypass-apks
+          path: dist/*.apk
 
       - name: Publish GitHub Release
         if: github.ref == 'refs/heads/main'
@@ -40,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="build-${{ github.run_number }}"
-          gh release create "$TAG" app/build/outputs/apk/*/debug/*.apk \
-            --title "TidalBridge #${{ github.run_number }}" \
-            --notes "APK debug par plateforme (installer celui de la plateforme à émuler). Commit: ${{ github.sha }}" \
+          gh release create "$TAG" dist/*.apk \
+            --title "Now Playing Revanced Bypass #${{ github.run_number }}" \
+            --notes "APK par plateforme (installer celui de la plateforme à émuler). Commit: ${{ github.sha }}" \
             --target "${{ github.sha }}"

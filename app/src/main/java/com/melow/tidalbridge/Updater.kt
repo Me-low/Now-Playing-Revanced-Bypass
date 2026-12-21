@@ -14,7 +14,7 @@ import java.net.URL
  * Nécessite que le dépôt soit public (API non authentifiée).
  */
 object Updater {
-    const val REPO = "Me-low/tidalbridge"
+    const val REPO = "Me-low/Now-Playing-Revanced-Bypass"
     const val ACTION_RESULT = "com.melow.tidalbridge.INSTALL_RESULT"
     private const val PREFS = "tidal_bridge_update"
     private const val MIN_INTERVAL_MS = 6 * 60 * 60 * 1000L
@@ -50,7 +50,7 @@ object Updater {
             return "MAJ: build $latest disponible, mais l'autorisation « Installer des applications inconnues » manque pour cette app"
         }
 
-        val wanted = "app-${BuildConfig.PLATFORM}-debug.apk"
+        val wanted = "NowPlayingBypass-${BuildConfig.PLATFORM}.apk"
         val assets = json.getJSONArray("assets")
         var url: String? = null
         for (i in 0 until assets.length()) {

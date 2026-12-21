@@ -30,6 +30,15 @@ android {
         getByName("debug") {
             signingConfig = signingConfigs.getByName("shared")
         }
+        getByName("release") {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("shared")
+        }
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     flavorDimensions += "platform"

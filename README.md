@@ -38,7 +38,7 @@ Android refusera l'installation (même package, signature différente).
 
 ## Installation
 
-1. Télécharge l'APK voulu dans les [Releases](../../releases/latest) (`app-<plateforme>-debug.apk`).
+1. Télécharge l'APK voulu dans les [Releases](../../releases/latest) (`NowPlayingBypass-<plateforme>.apk`).
 2. Autorise l'installation depuis ta source (navigateur / Fichiers) puis installe.
 3. Ouvre l'app une fois, puis choisis le service dans « En écoute » → « Service musical connecté ».
 
@@ -58,16 +58,16 @@ Si tu forkes le projet, change `REPO` dans `Updater.kt`.
 ## Compiler
 
 Via GitHub Actions : chaque push sur `main` compile tous les APK et publie une release `build-N`
-(N = numéro de run = `versionCode`).
+(N = numéro de run = `versionCode`), avec des APK nommés `NowPlayingBypass-<plateforme>.apk`.
 
 En local : JDK 17, Android SDK (API 36), Gradle 8.10+ :
 
 ```bash
-gradle assembleDebug          # tous les APK
-gradle assembleTidalDebug     # une seule plateforme
+gradle assembleRelease          # tous les APK
+gradle assembleTidalRelease     # une seule plateforme
 ```
 
-Les APK sont dans `app/build/outputs/apk/<plateforme>/debug/`.
+Les APK sont dans `app/build/outputs/apk/<plateforme>/release/`.
 
 ## Personnaliser
 
