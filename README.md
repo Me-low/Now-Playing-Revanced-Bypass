@@ -1,4 +1,4 @@
-# TidalBridge
+# Now Playing Revanced Bypass
 
 Passerelle Android minimaliste : elle fait croire à la fonction **« En écoute »** (Now Playing) d'un Pixel
 qu'un service de streaming est installé, puis **redirige le titre reconnu vers YouTube Music ReVanced**
@@ -47,7 +47,7 @@ Package ReVanced ciblé : `com.revanced.android.apps.youtube.music`, puis
 
 ## Mise à jour automatique
 
-L'app interroge `https://api.github.com/repos/Me-low/tidalbridge/releases/latest` (au plus toutes les 6 h, à
+L'app interroge `https://api.github.com/repos/Me-low/Now-Playing-Revanced-Bypass/releases/latest` (au plus toutes les 6 h, à
 l'ouverture et après une redirection), télécharge l'APK de sa plateforme et l'installe via `PackageInstaller`.
 Bouton **Mettre à jour** pour forcer. Il faut autoriser « Installer des applications inconnues » pour l'app.
 La première mise à jour demande en général une confirmation ; les suivantes peuvent être silencieuses
