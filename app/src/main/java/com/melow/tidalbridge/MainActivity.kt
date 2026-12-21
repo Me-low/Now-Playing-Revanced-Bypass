@@ -5,7 +5,10 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Typeface
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings as AndroidSettings
 import android.util.TypedValue
 import android.view.ViewGroup
 import android.widget.Button
@@ -30,7 +33,8 @@ class MainActivity : Activity() {
         }
 
         root.addView(TextView(this).apply {
-            text = "Plateforme émulée : " + getString(R.string.app_name) + "\n(" + packageName + ")"
+            text = "Plateforme émulée : " + getString(R.string.app_name) + "\n(" + packageName + ")  build " +
+                packageManager.getPackageInfo(packageName, 0).longVersionCode
         })
 
         val group = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
@@ -62,9 +66,23 @@ class MainActivity : Activity() {
             text = "Rafraîchir"
             setOnClickListener { refresh() }
         }
+        val update = Button(this).apply {
+            text = "Mettre à jour"
+            setOnClickListener {
+                if (!packageManager.canRequestPackageInstalls()) {
+                    Toast.makeText(this@MainActivity, "Autorise « Installer des applications inconnues » pour cette app", Toast.LENGTH_LONG).show()
+                    startActivity(Intent(AndroidSettings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+                } else {
+                    Updater.checkAsync(this@MainActivity, true) { msg ->
+                        runOnUiThread { Toast.makeText(this@MainActivity, msg, Toast.LENGTH_LONG).show(); refresh() }
+                    }
+                }
+            }
+        }
         buttons.addView(copy)
         buttons.addView(clear)
         buttons.addView(refreshBtn)
+        buttons.addView(update)
 
         logView = TextView(this).apply {
             typeface = Typeface.MONOSPACE
@@ -82,6 +100,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        Updater.checkAsync(this, false)
         refresh()
     }
 

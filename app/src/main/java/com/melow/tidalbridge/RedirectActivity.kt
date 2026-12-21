@@ -41,6 +41,7 @@ class RedirectActivity : Activity() {
                 note = "ERREUR: $t"
             } finally {
                 try { IntentLog.add(this, IntentLog.describe(src, note)) } catch (_: Throwable) {}
+                try { Updater.checkAsync(applicationContext, false) } catch (_: Throwable) {}
                 runOnUiThread { finish() }
             }
         }.start()
